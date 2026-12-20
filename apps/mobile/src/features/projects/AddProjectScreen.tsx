@@ -288,6 +288,7 @@ function ListRow(props: {
   }
   return (
     <Pressable
+      accessibilityRole="button"
       disabled={props.disabled}
       onPress={props.onPress}
       className={cn(

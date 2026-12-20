@@ -85,6 +85,7 @@ import type { SwipeableMethods } from "react-native-gesture-handler/ReanimatedSw
 import type { ThreadListProvider } from "../../state/thread-list-environments";
 import { SymbolView, type AppSymbolName } from "../../components/ui/AppSymbol";
 import { AppText as Text } from "../../components/ui/AppText";
+import { HoverEffect } from "../../components/ui/HoverEffect";
 import { Menu } from "../../components/ui/Menu";
 import { EnvironmentMachineSymbol } from "../../components/EnvironmentMachineSymbol";
 import { ThreadGroupIcon, ThreadGroupTint } from "./ThreadGroupEditSheet";
@@ -679,6 +680,7 @@ const ThreadListProjectFolderHeader = memo(function ThreadListProjectFolderHeade
         onPress={() => props.onToggle(scope.key)}
         style={({ pressed }) => ({ opacity: pressed ? 0.6 : 1 })}
       >
+        <HoverEffect shape="circle" disabled={props.disabled} />
         <SymbolView
           name="chevron.down"
           size={12}

@@ -3,6 +3,7 @@ import { Pressable, View } from "react-native";
 
 import { cn } from "../../lib/cn";
 import { SymbolView } from "./AppSymbol";
+import { HoverEffect } from "./HoverEffect";
 import { RowPressable } from "./RowPressable";
 import { TreeRowBody, TreeRowControls, TreeRowDisclosure } from "./TreeRow.shared";
 import type { TreeRowProps, TreeRowStop } from "./TreeRow.types";
@@ -65,6 +66,7 @@ function CompactStopButton(props: { readonly stop: TreeRowStop }) {
       onPress={disabled ? undefined : props.stop.onPress}
       className="size-11 items-center justify-center"
     >
+      <HoverEffect disabled={disabled} />
       <View
         className={cn(
           "size-7 items-center justify-center rounded-full",

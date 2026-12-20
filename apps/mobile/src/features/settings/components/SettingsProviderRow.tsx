@@ -4,6 +4,7 @@ import { Pressable, View } from "react-native";
 
 import { SymbolView } from "../../../components/ui/AppSymbol";
 import { AppText as Text } from "../../../components/ui/AppText";
+import { HoverEffect } from "../../../components/ui/HoverEffect";
 import { ThemedSwitch } from "../../../components/ui/ThemedSwitch";
 import { cn } from "../../../lib/cn";
 import { ConnectionStatusDot } from "../../connection/ConnectionStatusDot";
@@ -98,6 +99,7 @@ export function SettingsProviderRow(props: {
           onPress={props.onPress}
           style={{ minWidth: 24, minHeight: 44, alignItems: "center", justifyContent: "center" }}
         >
+          <HoverEffect shape="circle" />
           <SymbolView
             name="chevron.right"
             size={12}

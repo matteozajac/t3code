@@ -585,6 +585,7 @@ function ThreadArrangementSheet(props: { onClose: () => void }) {
                           </>
                         ) : item.more ? (
                           <Pressable
+                            accessibilityRole="button"
                             disabled={olderSettledShelf.loading}
                             className="flex-1 justify-center self-stretch"
                             onPress={() =>
@@ -611,6 +612,11 @@ function ThreadArrangementSheet(props: { onClose: () => void }) {
                           </Pressable>
                         ) : (
                           <Pressable
+                            accessibilityRole={
+                              item.section === "pinned" || item.section === "active"
+                                ? undefined
+                                : "button"
+                            }
                             disabled={item.section === "pinned" || item.section === "active"}
                             className="flex-1 justify-center self-stretch"
                             onPress={() => {

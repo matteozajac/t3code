@@ -56,7 +56,7 @@ export function ModelRowContent(
           checked: props.selected,
           disabled,
         }}
-        className="min-h-[48px] min-w-0 flex-1 flex-row items-center gap-[8px] pr-2 active:opacity-70"
+        className="min-h-[48px] min-w-0 flex-1 flex-row items-center gap-[8px] rounded-xl pr-2 active:opacity-70"
         disabled={disabled}
         onPress={props.onPress}
       >

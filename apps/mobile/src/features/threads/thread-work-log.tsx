@@ -23,6 +23,7 @@ import * as Haptics from "expo-haptics";
 import { T, useGT, useMessages, plural, part } from "gt-react-native";
 import { Image } from "expo-image";
 import { type AppSymbolName, SymbolView } from "../../components/ui/AppSymbol";
+import { HoverEffect } from "../../components/ui/HoverEffect";
 import { MaskedView } from "@expo/ui/community/masked-view";
 import type { LegendListRef } from "@legendapp/list/react-native";
 import { AnimatedLegendList } from "@legendapp/list/reanimated";
@@ -1778,6 +1779,7 @@ export function ThreadWorkGroupToggle(props: {
           onPress={props.onToggle}
           className="flex-row items-start gap-1.5 rounded-md px-0.5 active:bg-subtle"
         >
+          <HoverEffect />
           <WorkLogIconSlot>
             <WorkLogIcon icon="brain" color={props.iconSubtleColor} />
           </WorkLogIconSlot>
