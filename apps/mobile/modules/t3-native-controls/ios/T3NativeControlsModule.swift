@@ -22,9 +22,10 @@ public final class T3NativeControlsModule: Module {
       if #available(iOS 26.0, *) {
         return [
           "supportsWorkspaceColumns": NSClassFromString("RNSSplitHostComponentView") != nil,
+          "isVisionOS": T3VisionHover.isSupported,
         ]
       }
-      return ["supportsWorkspaceColumns": false]
+      return ["supportsWorkspaceColumns": false, "isVisionOS": T3VisionHover.isSupported]
     }
     View(T3SegmentedControlView.self) {
       ViewName("SegmentedControl")
@@ -58,6 +59,16 @@ public final class T3NativeControlsModule: Module {
 
     View(T3ScrollEdgeBleedView.self) {
       ViewName("ScrollEdgeBleed")
+    }
+
+    View(T3HoverEffectView.self) {
+      ViewName("HoverEffect")
+      Prop("shape") { (view: T3HoverEffectView, value: String) in
+        view.shapeKind = T3HoverShapeKind(rawValue: value) ?? .auto
+      }
+      Prop("disabled") { (view: T3HoverEffectView, value: Bool) in
+        view.disabled = value
+      }
     }
 
     AsyncFunction("generateDpopKey") { T3DpopKeys.generate() }

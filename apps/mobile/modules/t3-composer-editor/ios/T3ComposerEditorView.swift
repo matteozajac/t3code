@@ -759,6 +759,7 @@ public final class T3ComposerEditorView: ExpoView, UITextViewDelegate, UITextDro
     addSubview(placeholderLabel)
     applyTypography()
     applyTheme()
+    updateHoverStyle()
   }
 
   @objc private func openContext(_ recognizer: UITapGestureRecognizer) {
@@ -1022,11 +1023,20 @@ public final class T3ComposerEditorView: ExpoView, UITextViewDelegate, UITextDro
 
   func setEditable(_ editable: Bool) {
     textView.isEditable = editable
+    updateHoverStyle()
   }
 
   func setReadOnly(_ readOnly: Bool) {
     isReadOnly = readOnly
     textView.isReadOnly = readOnly
+    updateHoverStyle()
+  }
+
+  private func updateHoverStyle() {
+    guard #available(iOS 26.1, *), ProcessInfo.processInfo.isiOSAppOnVision else { return }
+    textView.hoverStyle = textView.isEditable && !isReadOnly
+      ? UIHoverStyle(effect: .highlight, shape: .rect(cornerRadius: 12, cornerCurve: .continuous))
+      : nil
   }
 
   func setScrollEnabled(_ scrollEnabled: Bool) {
